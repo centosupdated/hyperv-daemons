@@ -9,7 +9,7 @@
 
 Name:     hyperv-daemons
 Version:  0
-Release:  0.21%{?snapver}%{?dist}
+Release:  0.24%{?snapver}%{?dist}
 Summary:  HyperV daemons suite
 
 Group:    System Environment/Daemons
@@ -59,6 +59,8 @@ Patch3:   hypervkvpd-0-dont_call_deamon.patch
 Patch100:   hypervvssd-0-fix_includes.patch
 # Remove daemon() call and let systemd handle it
 Patch101:   hypervvssd-0-dont_call_daemon.patch
+# rhbz#1064094
+Patch102:   hypervvssd-0-ignore-VFAT-mounts.patch
 
 BuildRoot:        %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 # HyperV is available only on x86 architectures
@@ -135,6 +137,7 @@ cp -pvL %{SOURCE101} hypervvssd.service
 
 %patch100 -p1 -b .include
 %patch101 -p1 -b .daemon
+%patch102 -p3 -b .vfat
 
 
 %build
@@ -207,6 +210,8 @@ fi
 %preun -n hypervvssd
 %systemd_preun hypervvssd.service
 
+%files
+# the base package does not contain any files.
 
 %files -n hypervkvpd
 %{_sbindir}/%{hv_kvp_daemon}
@@ -223,6 +228,15 @@ fi
 %doc COPYING
 
 %changelog
+* Mon Feb 17 2014 Tomas Hozza <thozza@redhat.com> - 0-0.24.20130826git
+- VSS: Ignore VFAT mounts on freeze/thaw (#1064094)
+
+* Fri Jan 10 2014 Tomas Hozza <thozza@redhat.com> - 0-0.23.20130826git
+- Provide 'hyperv-daemons' package for convenient installation of all daemons (#1051450)
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0-0.22.20130826git
+- Mass rebuild 2013-12-27
+
 * Thu Sep 26 2013 Tomas Hozza <thozza@redhat.com> - 0-0.21.20130826git
 - Use 'hypervkvpd' directory in libexec for KVP daemon scripts (#1010280)
 - daemons are now WantedBy multi-user.target instead of basic.target (#1010284)
