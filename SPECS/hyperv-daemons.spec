@@ -13,7 +13,7 @@
 
 Name:     hyperv-daemons
 Version:  0
-Release:  0.28%{?snapver}%{?dist}
+Release:  0.29%{?snapver}%{?dist}
 Summary:  Hyper-V daemons suite
 
 Group:    System Environment/Daemons
@@ -52,6 +52,10 @@ Patch0: 0001-tools-hv-update-lsvmbus-to-be-compatible-with-python.patch
 Patch1: 0002-hv_set_ifconfig_nm_enable.patch
 # For bz#1769920 - [Hyper-V][RHEL8] Running 'systemctl isolate' on any target stops hyperv-daemon services
 Patch2: hpvd-Set-IgnoreOnIsolate-1-in-systemd-units.patch
+# For bz#1816750 - [Hyper-V][RHEL8.3] Update Hyper-V tools
+Patch3: hvd-Update-C-files-and-scripts-to-kernel-version-5.7-rc1.patch
+# For bz#1816750 - [Hyper-V][RHEL8.3] Update Hyper-V tools
+Patch4: hvd-Add-vmbus_testing-tool-build-files.patch
 
 # Hyper-V is available only on x86 architectures
 # The base empty (a.k.a. virtual) package can not be noarch
@@ -159,6 +163,8 @@ cp -pvL %{SOURCE301} lsvmbus
 cp -pvL %{SOURCE4} hv_set_ifconfig.sh
 %patch1 -p0 -b .hv_set_ifconfig_nm_enable
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
 
 %build
 # HYPERV KVP DAEMON
@@ -201,6 +207,7 @@ mkdir -p %{buildroot}%{_sharedstatedir}/hyperv
 # Tools
 install -p -m 0755 lsvmbus %{buildroot}%{_sbindir}/
 sed -i 's,#!/usr/bin/env python,#!%{__python3},' %{buildroot}%{_sbindir}/lsvmbus
+install -p -m 0755 vmbus_testing %{buildroot}%{_sbindir}/
 
 %post -n hypervkvpd
 if [ $1 -gt 1 ] ; then
@@ -272,8 +279,15 @@ fi
 
 %files -n hyperv-tools
 %{_sbindir}/lsvmbus
+%{_sbindir}/vmbus_testing
 
 %changelog
+* Wed Apr 15 2020 Miroslav Rezanina <mrezanin@redhat.com> - 0-0.29.20180415git.el8
+- hvd-Update-C-files-and-scripts-to-kernel-version-5.7-rc1.patch [bz#1816750]
+- hvd-Add-vmbus_testing-tool-build-files.patch [bz#1816750]
+- Resolves: bz#1816750
+  ([Hyper-V][RHEL8.3] Update Hyper-V tools)
+
 * Tue Nov 19 2019 Miroslav Rezanina <mrezanin@redhat.com> - 0-0.28.20180415git.el8
 - hpvd-Set-IgnoreOnIsolate-1-in-systemd-units.patch [bz#1769920]
 - Resolves: bz#1769920
