@@ -13,7 +13,7 @@
 
 Name:     hyperv-daemons
 Version:  0
-Release:  0.29%{?snapver}%{?dist}
+Release:  0.30%{?snapver}%{?dist}
 Summary:  Hyper-V daemons suite
 
 Group:    System Environment/Daemons
@@ -56,6 +56,8 @@ Patch2: hpvd-Set-IgnoreOnIsolate-1-in-systemd-units.patch
 Patch3: hvd-Update-C-files-and-scripts-to-kernel-version-5.7-rc1.patch
 # For bz#1816750 - [Hyper-V][RHEL8.3] Update Hyper-V tools
 Patch4: hvd-Add-vmbus_testing-tool-build-files.patch
+# For bz#1886104 - [Hyper-V][RHEL8.4] Update Hyper-V-Daemons
+Patch5: hvd-tools-hv-change-http-to-https-in-hv_kvp_daemon.c.patch
 
 # Hyper-V is available only on x86 architectures
 # The base empty (a.k.a. virtual) package can not be noarch
@@ -165,6 +167,7 @@ cp -pvL %{SOURCE4} hv_set_ifconfig.sh
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch5 -p1
 
 %build
 # HYPERV KVP DAEMON
@@ -282,6 +285,11 @@ fi
 %{_sbindir}/vmbus_testing
 
 %changelog
+* Thu Dec 03 2020 Miroslav Rezanina <mrezanin@redhat.com> - 0-0.30.20180415git.el8
+- hvd-tools-hv-change-http-to-https-in-hv_kvp_daemon.c.patch [bz#1886104]
+- Resolves: bz#1886104
+  ([Hyper-V][RHEL8.4] Update Hyper-V-Daemons)
+
 * Wed Apr 15 2020 Miroslav Rezanina <mrezanin@redhat.com> - 0-0.29.20180415git.el8
 - hvd-Update-C-files-and-scripts-to-kernel-version-5.7-rc1.patch [bz#1816750]
 - hvd-Add-vmbus_testing-tool-build-files.patch [bz#1816750]
