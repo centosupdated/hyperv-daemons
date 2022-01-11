@@ -13,7 +13,7 @@
 
 Name:     hyperv-daemons
 Version:  0
-Release:  0.38%{?snapver}%{?dist}
+Release:  0.39%{?snapver}%{?dist}
 Summary:  Hyper-V daemons suite
 
 License:  GPLv2
@@ -48,6 +48,10 @@ Patch0002: 0002-Do-not-set-NM_CONTROLLED-no.patch
 Patch0004: 0004-Update-C-files-and-scripts-to-kernel-version-5.7-rc1.patch
 Patch0005: 0005-Add-vmbus_testing-tool-build-files.patch
 Patch0006: 0006-tools-hv-change-http-to-https-in-hv_kvp_daemon.c.patch
+# For bz#2026371 - [RHEL9][Hyper-V]The /usr/libexec/hypervkvpd/hv_set_ifconfig need update for RHEL9 since the ifdown/ifup was not supported on RHEL9
+Patch7: hpvd-hv_set_ifconfig.sh-Use-nmcli-commands.patch
+# For bz#2026371 - [RHEL9][Hyper-V]The /usr/libexec/hypervkvpd/hv_set_ifconfig need update for RHEL9 since the ifdown/ifup was not supported on RHEL9
+Patch8: hpvd-Use-filename-for-connection-profile.patch
 # Source-git patches
 
 # Hyper-V is available only on x86 and aarch64 architectures
@@ -152,6 +156,8 @@ cp -pvL %{SOURCE301} lsvmbus
 %patch0004 -p1
 %patch0005 -p1
 %patch0006 -p1
+%patch7 -p1
+%patch8 -p1
 
 %build
 # HYPERV KVP DAEMON
@@ -269,6 +275,12 @@ fi
 %{_sbindir}/vmbus_testing
 
 %changelog
+* Wed Dec 15 2021 Miroslav Rezanina <mrezanin@redhat.com> - 0-0.39.20190303git
+- hpvd-hv_set_ifconfig.sh-Use-nmcli-commands.patch [bz#2026371]
+- hpvd-Use-filename-for-connection-profile.patch [bz#2026371]
+- Resolves: bz#2026371
+  ([RHEL9][Hyper-V]The /usr/libexec/hypervkvpd/hv_set_ifconfig need update for RHEL9 since the ifdown/ifup was not supported on RHEL9)
+
 * Mon Nov 08 2021 Miroslav Rezanina <mrezanin@redhat.com> - 0-0.38.20190303git
 - hpvd-Enable-build-on-aarch64.patch [bz#2020148]
 - Resolves: bz#2020148
