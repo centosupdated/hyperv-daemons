@@ -13,7 +13,7 @@
 
 Name:     hyperv-daemons
 Version:  0
-Release:  0.31%{?snapver}%{?dist}
+Release:  1.31%{?snapver}%{?dist}
 Summary:  Hyper-V daemons suite
 
 Group:    System Environment/Daemons
@@ -58,6 +58,10 @@ Patch3: hvd-Update-C-files-and-scripts-to-kernel-version-5.7-rc1.patch
 Patch4: hvd-Add-vmbus_testing-tool-build-files.patch
 # For bz#1886104 - [Hyper-V][RHEL8.4] Update Hyper-V-Daemons
 Patch5: hvd-tools-hv-change-http-to-https-in-hv_kvp_daemon.c.patch
+# For bz#2056566 - [RHEL8.6][Hyper-V]The /usr/libexec/hypervkvpd/hv_set_ifconfig need update since the ifdown/ifup was not supported on RHEL8
+Patch6: hpvd-hv_set_ifconfig.sh-Use-nmcli-commands.patch
+# For bz#2056566 - [RHEL8.6][Hyper-V]The /usr/libexec/hypervkvpd/hv_set_ifconfig need update since the ifdown/ifup was not supported on RHEL8
+Patch7: hpvd-Use-filename-for-connection-profile.patch
 # For bz#2020141 - [Hyper-V][RHEL8.6][ARM64] No hyperv-daemons package built for aarch64 platform
 # Patch6: hpvd-Enable-build-on-aarch64.patch
 
@@ -170,6 +174,8 @@ cp -pvL %{SOURCE4} hv_set_ifconfig.sh
 %patch3 -p1
 %patch4 -p1
 %patch5 -p1
+%patch6 -p1
+%patch7 -p1
 
 %build
 # HYPERV KVP DAEMON
@@ -287,6 +293,12 @@ fi
 %{_sbindir}/vmbus_testing
 
 %changelog
+* Tue Mar 22 2022 Jon Maloy <jmaloy@redhat.com> - 0-1.31.20180415git
+- hpvd-hv_set_ifconfig.sh-Use-nmcli-commands.patch [bz#2056566]
+- hpvd-Use-filename-for-connection-profile.patch [bz#2056566]
+- Resolves: bz#2056566
+  ([RHEL8.6][Hyper-V]The /usr/libexec/hypervkvpd/hv_set_ifconfig need update since the ifdown/ifup was not supported on RHEL8)
+
 * Wed Nov 10 2021 Jon Maloy <jmaloy@redhat.com> - 0-0.31.20180415git.el8
 - hpvd-Enable-build-on-aarch64.patch [bz#2020141]
 - Resolves: bz#2020141
