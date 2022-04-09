@@ -13,7 +13,7 @@
 
 Name:     hyperv-daemons
 Version:  0
-Release:  1.31%{?snapver}%{?dist}
+Release:  0.32%{?snapver}%{?dist}
 Summary:  Hyper-V daemons suite
 
 Group:    System Environment/Daemons
@@ -293,7 +293,7 @@ fi
 %{_sbindir}/vmbus_testing
 
 %changelog
-* Tue Mar 22 2022 Jon Maloy <jmaloy@redhat.com> - 0-1.31.20180415git
+* Tue Mar 22 2022 Jon Maloy <jmaloy@redhat.com> - 0-0.32.20180415git.el8
 - hpvd-hv_set_ifconfig.sh-Use-nmcli-commands.patch [bz#2056566]
 - hpvd-Use-filename-for-connection-profile.patch [bz#2056566]
 - Resolves: bz#2056566
