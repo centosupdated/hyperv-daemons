@@ -13,7 +13,7 @@
 
 Name:     hyperv-daemons
 Version:  0
-Release:  0.32%{?snapver}%{?dist}
+Release:  0.33%{?snapver}%{?dist}
 Summary:  Hyper-V daemons suite
 
 Group:    System Environment/Daemons
@@ -62,6 +62,10 @@ Patch5: hvd-tools-hv-change-http-to-https-in-hv_kvp_daemon.c.patch
 Patch6: hpvd-hv_set_ifconfig.sh-Use-nmcli-commands.patch
 # For bz#2056566 - [RHEL8.6][Hyper-V]The /usr/libexec/hypervkvpd/hv_set_ifconfig need update since the ifdown/ifup was not supported on RHEL8
 Patch7: hpvd-Use-filename-for-connection-profile.patch
+# For bz#2115761 - [Hyper-V][RHEL-8] hypervkvpd.service service ordering
+Patch8: hpvd-hypervkvpd.service-ordering-fixes.patch
+# For bz#2115761 - [Hyper-V][RHEL-8] hypervkvpd.service service ordering
+Patch9: hpvd-redhat-Add-ConditionalVirtualization-to-the-rest-of-.patch
 # For bz#2020141 - [Hyper-V][RHEL8.6][ARM64] No hyperv-daemons package built for aarch64 platform
 # Patch6: hpvd-Enable-build-on-aarch64.patch
 
@@ -176,6 +180,8 @@ cp -pvL %{SOURCE4} hv_set_ifconfig.sh
 %patch5 -p1
 %patch6 -p1
 %patch7 -p1
+%patch8 -p1
+%patch9 -p1
 
 %build
 # HYPERV KVP DAEMON
@@ -293,11 +299,17 @@ fi
 %{_sbindir}/vmbus_testing
 
 %changelog
+* Tue Aug 16 2022 Miroslav Rezanina <mrezanin@redhat.com> - 0-0.33.20180415git
+- hpvd-hypervkvpd.service-ordering-fixes.patch [bz#2115761]
+- hpvd-redhat-Add-ConditionalVirtualization-to-the-rest-of-.patch [bz#2115761]
+- Resolves: bz#2115761
+  ([Hyper-V][RHEL-8] hypervkvpd.service service ordering)
+
 * Tue Mar 22 2022 Jon Maloy <jmaloy@redhat.com> - 0-0.32.20180415git.el8
-- hpvd-hv_set_ifconfig.sh-Use-nmcli-commands.patch [bz#2056566]
-- hpvd-Use-filename-for-connection-profile.patch [bz#2056566]
-- Resolves: bz#2056566
-  ([RHEL8.6][Hyper-V]The /usr/libexec/hypervkvpd/hv_set_ifconfig need update since the ifdown/ifup was not supported on RHEL8)
+- hpvd-hv_set_ifconfig.sh-Use-nmcli-commands.patch [bz#2065202]
+- hpvd-Use-filename-for-connection-profile.patch [bz#2065202]
+- Resolves: bz#2065202
+  ([RHEL8.6][Hyper-V]The /usr/libexec/hypervkvpd/hv_set_ifconfig need update since the ifdown/ifup was not supported on RHEL8 [rhel-8.7.0])
 
 * Wed Nov 10 2021 Jon Maloy <jmaloy@redhat.com> - 0-0.31.20180415git.el8
 - hpvd-Enable-build-on-aarch64.patch [bz#2020141]
