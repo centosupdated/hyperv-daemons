@@ -13,7 +13,7 @@
 
 Name:     hyperv-daemons
 Version:  0
-Release:  0.33%{?snapver}%{?dist}
+Release:  0.34%{?snapver}%{?dist}
 Summary:  Hyper-V daemons suite
 
 Group:    System Environment/Daemons
@@ -66,6 +66,8 @@ Patch7: hpvd-Use-filename-for-connection-profile.patch
 Patch8: hpvd-hypervkvpd.service-ordering-fixes.patch
 # For bz#2115761 - [Hyper-V][RHEL-8] hypervkvpd.service service ordering
 Patch9: hpvd-redhat-Add-ConditionalVirtualization-to-the-rest-of-.patch
+# For bz#2150255 - [Hyper-V][RHEL-8] Cannot set gateway properly when set static IPADDR0,NETMASK0,GATEWAY in ifcfg-eth0 [rhel-8.7.0.z]
+Patch10: hpvd-redhat-hv_set_if_config-Workaround-for-gateway-numbe.patch
 # For bz#2020141 - [Hyper-V][RHEL8.6][ARM64] No hyperv-daemons package built for aarch64 platform
 # Patch6: hpvd-Enable-build-on-aarch64.patch
 
@@ -182,6 +184,7 @@ cp -pvL %{SOURCE4} hv_set_ifconfig.sh
 %patch7 -p1
 %patch8 -p1
 %patch9 -p1
+%patch10 -p1
 
 %build
 # HYPERV KVP DAEMON
@@ -299,6 +302,11 @@ fi
 %{_sbindir}/vmbus_testing
 
 %changelog
+* Mon Dec 05 2022 Jon Maloy <jmaloy@redhat.com> - 0-0.34.20180415git.el8_7
+- hpvd-redhat-hv_set_if_config-Workaround-for-gateway-numbe.patch [bz#2150255]
+- Resolves: bz#2150255
+  ([Hyper-V][RHEL-8] Cannot set gateway properly when set static IPADDR0,NETMASK0,GATEWAY in ifcfg-eth0 [rhel-8.7.0.z])
+
 * Tue Aug 16 2022 Miroslav Rezanina <mrezanin@redhat.com> - 0-0.33.20180415git
 - hpvd-hypervkvpd.service-ordering-fixes.patch [bz#2115761]
 - hpvd-redhat-Add-ConditionalVirtualization-to-the-rest-of-.patch [bz#2115761]
