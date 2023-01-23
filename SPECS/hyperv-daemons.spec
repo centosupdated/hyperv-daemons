@@ -13,7 +13,7 @@
 
 Name:     hyperv-daemons
 Version:  0
-Release:  0.40%{?snapver}%{?dist}
+Release:  0.40%{?snapver}%{?dist}.1
 Summary:  Hyper-V daemons suite
 
 License:  GPLv2
@@ -52,6 +52,8 @@ Patch0006: 0006-tools-hv-change-http-to-https-in-hv_kvp_daemon.c.patch
 Patch7: hpvd-hv_set_ifconfig.sh-Use-nmcli-commands.patch
 # For bz#2026371 - [RHEL9][Hyper-V]The /usr/libexec/hypervkvpd/hv_set_ifconfig need update for RHEL9 since the ifdown/ifup was not supported on RHEL9
 Patch8: hpvd-Use-filename-for-connection-profile.patch
+# For bz#2150268 - [Hyper-V][RHEL-9] Cannot set gateway properly when set static IPADDR0,NETMASK0,GATEWAY in ifcfg-eth0 [rhel-9.1.0.z]
+Patch9: hpvd-redhat-hv_set_if_config-Workaround-for-gateway-numbe.patch
 
 # Source-git patches
 
@@ -159,6 +161,7 @@ cp -pvL %{SOURCE301} lsvmbus
 %patch0006 -p1
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
 
 %build
 # HYPERV KVP DAEMON
@@ -276,6 +279,11 @@ fi
 %{_sbindir}/vmbus_testing
 
 %changelog
+* Tue Dec 06 2022 Miroslav Rezanina <mrezanin@redhat.com> -  0-0.40.20190303git.el9_1.1
+- hpvd-redhat-hv_set_if_config-Workaround-for-gateway-numbe.patch [bz#2150268]
+- Resolves: bz#2150268
+  ([Hyper-V][RHEL-9] Cannot set gateway properly when set static IPADDR0,NETMASK0,GATEWAY in ifcfg-eth0 [rhel-9.1.0.z])
+
 * Fri Jul 29 2022 Miroslav Rezanina <mrezanin@redhat.com> - 0-0.40.20190303git
 - hpvd-hypervkvpd.service-ordering-fixes.patch [bz#2103188]
 - Resolves: bz#2103188
